@@ -1,0 +1,212 @@
+/* ==========================================================================
+   book-flip.css — livre (BookView) et mini-livre du hero
+
+   FLIP 3D (reliure à droite, sens de lecture arabe) :
+   - .book-stage porte `perspective` ; le feuillet (.leaf) tourne autour de la reliure.
+   - Avancer : le feuillet part de la moitié GAUCHE, pivote autour de son bord droit
+     (transform-origin: 100% 50%) de 0 à 180° et atterrit sur la moitié droite.
+     Sa face avant montre la page gauche sortante, sa face arrière (rotateY(180deg),
+     backface-visibility: hidden) montre la nouvelle page droite.
+   - Reculer : symétrique, depuis la moitié droite, pivot sur le bord gauche, 0 → -180°.
+   - Page unique (mobile) : le feuillet pivote de 0 à 90° autour du bord droit et
+     laisse apparaître la page suivante dessous.
+   ========================================================================== */
+
+.bookview { --page-h: clamp(540px, 76vh, 700px); --flip-ms: 850ms; }
+
+/* ---- Barre de contrôles ------------------------------------------------- */
+.book-controls {
+  display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: center;
+  margin-bottom: 22px; padding: 12px 18px;
+  background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius);
+}
+.book-controls label, .book-controls .ctl-label { font-size: .85rem; font-weight: 700; color: var(--color-muted); margin: 0 8px 0 0; }
+.ctl { display: flex; align-items: center; }
+.ctl input[type="range"] { width: 150px; accent-color: var(--color-gold-deep); }
+.ctl output { min-width: 3.2ch; margin-left: 8px; font-variant-numeric: tabular-nums; font-weight: 700; }
+.seg { display: inline-flex; border: 1px solid var(--color-line); border-radius: 999px; overflow: hidden; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label {
+  margin: 0; padding: 6px 16px; cursor: pointer; font-weight: 700; font-size: .88rem; color: var(--color-ink);
+}
+.seg input:checked + label { background: var(--color-gold-deep); color: var(--color-bg); }
+[data-bs-theme="dark"] .seg input:checked + label { color: #1a1a1a; }
+.seg input:focus-visible + label { outline: 3px solid var(--color-gold-deep); outline-offset: -3px; }
+.btn-mark {
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px;
+  background: transparent; color: var(--color-ink); border: 1px solid var(--color-gold-deep); border-radius: 999px; font-weight: 700; font-size: .9rem;
+}
+.btn-mark[aria-pressed="true"] { background: var(--color-gold-deep); color: var(--color-bg); }
+[data-bs-theme="dark"] .btn-mark[aria-pressed="true"] { color: #1a1a1a; }
+
+/* ---- Scène & livre ------------------------------------------------------- */
+.book-stage { perspective: 2400px; padding: 0 0 6px; outline-offset: 6px; }
+.book {
+  position: relative; width: 100%; max-width: 1080px; height: var(--page-h); margin: 0 auto;
+  border-radius: 10px;
+  box-shadow: var(--shadow-deep);
+  background: var(--page-edge);
+  touch-action: pan-y;
+}
+/* Tranche des pages empilées */
+.book::before, .book::after {
+  content: ""; position: absolute; left: 6px; right: 6px; bottom: -7px; height: 7px; z-index: -1;
+  background: repeating-linear-gradient(90deg, var(--page-edge) 0 3px, color-mix(in srgb, var(--page-edge) 70%, #000) 3px 4px);
+  border-radius: 0 0 8px 8px;
+}
+.book::after { left: 14px; right: 14px; bottom: -13px; opacity: .6; }
+
+.slot { position: absolute; top: 0; bottom: 0; width: 100%; left: 0; }
+.book.double .slot-left { left: 0; width: 50%; }
+.book.double .slot-right { left: 50%; width: 50%; }
+/* Ombre de reliure au centre */
+.book.double::before { z-index: -1; }
+.spine {
+  position: absolute; top: 0; bottom: 0; left: 50%; width: 46px; margin-left: -23px; z-index: 6; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(60, 45, 10, .22) 45%, rgba(60, 45, 10, .32) 50%, rgba(60, 45, 10, .22) 55%, transparent);
+}
+[data-bs-theme="dark"] .spine { background: linear-gradient(90deg, transparent, rgba(0,0,0,.35) 45%, rgba(0,0,0,.5) 50%, rgba(0,0,0,.35) 55%, transparent); }
+
+/* ---- Page ---------------------------------------------------------------- */
+.book-page {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  background: var(--page-bg);
+  padding: 16px 26px 14px;
+  border: 1px solid var(--page-edge);
+}
+/* Cadre intérieur doré façon mushaf */
+.book-page::before {
+  content: ""; position: absolute; inset: 8px; pointer-events: none;
+  border: 1px solid var(--color-primary); outline: 1px solid var(--color-line); outline-offset: 3px;
+}
+.book.double .slot-right .book-page { border-radius: 0 10px 10px 0; }
+.book.double .slot-left .book-page { border-radius: 10px 0 0 10px; }
+.book-page.blank { align-items: center; justify-content: center; color: var(--color-gold-deep); font-size: 2.4rem; opacity: .6; }
+
+.page-head {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 6px 8px 8px; border-bottom: 1px solid var(--color-line); font-size: .82rem; color: var(--color-muted);
+}
+.ph-surah { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.ph-surah .ar { font-size: 1.25rem; color: var(--color-ink); line-height: 1.2; }
+.ph-surah span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ph-right { display: flex; align-items: center; gap: 10px; }
+.ph-ribbon {
+  background: none; border: 0; padding: 2px 4px; line-height: 1; font-size: 1.15rem; color: var(--color-gold-deep);
+}
+.ph-ribbon:hover { color: var(--color-ink); }
+
+.page-body {
+  position: relative; flex: 1; overflow-y: auto; padding: 12px 10px 8px; scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) transparent;
+}
+.surah-banner {
+  text-align: center; margin: 4px 0 14px; padding: 8px 12px;
+  border-top: 2px solid var(--color-primary); border-bottom: 2px solid var(--color-primary);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-primary) 16%, transparent), transparent);
+}
+.surah-banner .ar { display: block; font-size: 1.9rem; line-height: 1.5; color: var(--color-ink); }
+.surah-banner .sub { display: block; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); }
+.bismillah { text-align: center; font-family: var(--font-ar); font-size: 1.5rem; margin: 0 0 14px; color: var(--color-ink); }
+
+/* ---- Versets ------------------------------------------------------------- */
+.ayah {
+  position: relative; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: start;
+  padding: 10px 6px; border-radius: 10px; transition: background .4s;
+}
+.ayah + .ayah { border-top: 1px dashed var(--color-line); }
+.ayah-ar { direction: rtl; text-align: right; line-height: 2.2; color: var(--color-ink); font-family: var(--font-ar); }
+.ayah-tr { grid-column: 1; margin: 0; color: var(--color-muted); line-height: 1.5; }
+.ayah .fav-btn { grid-column: 2; grid-row: 1; background: none; border: 0; padding: 4px; font-size: 1.15rem; color: var(--color-muted); line-height: 1; }
+.ayah .fav-btn:hover { color: var(--color-gold-deep); }
+.ayah .fav-btn[aria-pressed="true"] { color: var(--color-gold-deep); }
+.ayah.is-target { animation: ayah-pulse 2.4s ease-out 1; }
+@keyframes ayah-pulse { 0%, 35% { background: color-mix(in srgb, var(--color-primary) 38%, transparent); } 100% { background: transparent; } }
+
+/* Ponctuation colorée */
+.ayah-number, .ayah-end { color: var(--color-ayah-end); font-family: var(--font-ar); }
+.waqf { color: var(--color-waqf); }
+.madda { color: var(--color-madda); }
+
+.page-foot { position: relative; padding: 6px 8px 0; font-size: .8rem; color: var(--color-muted); text-align: center; }
+.page-foot .progress { height: 4px; margin-top: 6px; background: var(--color-line); border-radius: 4px; }
+.page-foot .progress-bar { background: var(--color-gold-deep); }
+
+/* ---- Feuillet ------------------------------------------------------------ */
+.leaf { position: absolute; top: 0; bottom: 0; z-index: 5; transform-style: preserve-3d; will-change: transform; }
+.leaf.fwd { left: 0; width: 50%; transform-origin: 100% 50%; animation: leaf-fwd var(--flip-ms) cubic-bezier(.645, .045, .355, 1) forwards; }
+.leaf.bwd { left: 50%; width: 50%; transform-origin: 0 50%; animation: leaf-bwd var(--flip-ms) cubic-bezier(.645, .045, .355, 1) forwards; }
+.leaf-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+.leaf-face .book-page { inset: 0; }
+.leaf-back { transform: rotateY(180deg); }
+@keyframes leaf-fwd { from { transform: rotateY(0); } to { transform: rotateY(180deg); } }
+@keyframes leaf-bwd { from { transform: rotateY(0); } to { transform: rotateY(-180deg); } }
+
+/* Ombre dynamique sur le feuillet pendant le virage */
+.leaf-face::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(90deg, rgba(0,0,0,.22), transparent 55%); animation: leaf-shade var(--flip-ms) ease-in-out forwards; }
+.leaf.bwd .leaf-face::after { background: linear-gradient(270deg, rgba(0,0,0,.22), transparent 55%); }
+@keyframes leaf-shade { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
+/* Page unique (mobile) */
+.book:not(.double) .leaf { left: 0; width: 100%; transform-origin: 100% 50%; }
+.book:not(.double) .leaf.fwd { animation-name: leaf-single-out; }
+.book:not(.double) .leaf.bwd { animation-name: leaf-single-in; }
+@keyframes leaf-single-out { from { transform: rotateY(0); } to { transform: rotateY(92deg); } }
+@keyframes leaf-single-in { from { transform: rotateY(92deg); } to { transform: rotateY(0); } }
+
+/* ---- Navigation ---------------------------------------------------------- */
+.book-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 30px; }
+.book-nav .btn { min-width: 132px; }
+.book-nav .indicator { min-width: 150px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.book-nav .btn:disabled { opacity: .35; }
+
+.book-state { text-align: center; padding: 60px 16px; border: 1px dashed var(--color-line); border-radius: var(--radius); background: var(--color-surface); }
+
+@media (max-width: 991.98px) {
+  .bookview { --page-h: clamp(520px, 72vh, 640px); }
+  .book { max-width: 480px; }
+  .book-page { padding: 14px 18px 12px; }
+}
+@media (max-width: 575.98px) {
+  .book-nav .btn { min-width: 0; padding-inline: 16px; }
+  .book-nav .btn .lbl { display: none; }
+  .ctl input[type="range"] { width: 120px; }
+}
+
+/* ==========================================================================
+   Mini-livre du hero : trois feuillets sur la moitié gauche, chacun se retourne
+   vers la droite à tour de rôle (toutes les 3 s), puis le livre se referme.
+   ========================================================================== */
+.mini-stage { perspective: 1800px; padding: 28px 0; }
+.mini-book {
+  position: relative; width: 100%; max-width: 520px; aspect-ratio: 1.45 / 1; margin: 0 auto;
+  transform: rotateX(16deg) rotateZ(-3deg); transform-style: preserve-3d;
+  filter: drop-shadow(0 30px 30px rgba(60, 45, 10, .3));
+}
+.mini-base, .mini-leaf { position: absolute; top: 0; bottom: 0; width: 50%; }
+.mini-base { left: 50%; }
+.mini-base .mini-page { border-radius: 0 8px 8px 0; }
+.mini-base.left { left: 0; }
+.mini-base.left .mini-page { border-radius: 8px 0 0 8px; }
+.mini-leaf {
+  left: 0; transform-origin: 100% 50%; transform-style: preserve-3d;
+  transition: transform 1.1s cubic-bezier(.645, .045, .355, 1), z-index 0s linear .55s;
+}
+.mini-leaf.flipped { transform: rotateY(180deg); }
+.mini-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.mini-back { transform: rotateY(180deg); }
+.mini-page {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px;
+  background: var(--page-bg); border: 1px solid var(--page-edge);
+  font-family: var(--font-ar); font-size: clamp(1.05rem, 2.6vw, 1.5rem); line-height: 2; color: var(--color-ink);
+}
+.mini-face:not(.mini-back) .mini-page { border-radius: 8px 0 0 8px; }
+.mini-back .mini-page { border-radius: 0 8px 8px 0; }
+.mini-page::before { content: ""; position: absolute; inset: 8px; border: 1px solid var(--color-primary); pointer-events: none; }
+.mini-page .orn { font-size: 3.4rem; color: var(--color-gold-deep); opacity: .7; }
+.mini-spine { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; margin-left: -1.5px; background: var(--color-primary); z-index: 20; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mini-leaf { transition: none; }
+  .leaf { animation: none !important; }
+}

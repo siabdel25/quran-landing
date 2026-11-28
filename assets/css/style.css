@@ -1,0 +1,113 @@
+/* ==========================================================================
+   style.css — variables, base, typographie, accessibilité
+   Palette imposée : crème #f5efe0, or #c9a961, encre #2b2b2b, sombre #1a1a1a.
+   L'or #c9a961 ne passe pas le contraste AA pour du texte sur crème :
+   on utilise --color-gold-deep (#7a5f16, 5.3:1) pour tout texte or en thème clair.
+   ========================================================================== */
+
+:root {
+  --color-bg: #f5efe0;
+  --color-surface: #fbf7ea;
+  --color-surface-2: #efe7d2;
+  --color-primary: #c9a961;
+  --color-gold-deep: #7a5f16;
+  --color-ink: #2b2b2b;
+  --color-muted: #5c5546;
+  --color-line: rgba(122, 95, 22, .28);
+  --color-waqf: #1f5fa8;
+  --color-madda: #b3261e;
+  --color-ayah-end: #9a7a1e;
+  --page-bg: #fcf8ec;
+  --page-edge: #e6dcc0;
+  --shadow-soft: 0 10px 30px rgba(60, 45, 10, .12);
+  --shadow-deep: 0 24px 60px rgba(60, 45, 10, .28);
+  --font-ar: 'Amiri Quran', 'Amiri', 'Traditional Arabic', serif;
+  --font-lat: 'Lato', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --nav-h: 64px;
+  --radius: 14px;
+}
+
+[data-bs-theme="dark"] {
+  --color-bg: #1a1a1a;
+  --color-surface: #232220;
+  --color-surface-2: #2b2926;
+  --color-ink: #efe9d8;
+  --color-muted: #b9b09b;
+  --color-gold-deep: #c9a961;
+  --color-line: rgba(201, 169, 97, .32);
+  --color-waqf: #86b6f0;
+  --color-madda: #ff8f86;
+  --color-ayah-end: #d8b96c;
+  --page-bg: #272420;
+  --page-edge: #3a352c;
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, .4);
+  --shadow-deep: 0 24px 60px rgba(0, 0, 0, .6);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 8px);
+}
+
+body {
+  font-family: var(--font-lat);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+[v-cloak] { display: none; }
+
+h1, h2, h3 { font-family: var(--font-lat); letter-spacing: -.01em; }
+a { color: var(--color-gold-deep); }
+a:hover { color: var(--color-ink); }
+
+.ar, [lang="ar"] { font-family: var(--font-ar); }
+
+/* Accessibilité : focus visible partout */
+:focus-visible {
+  outline: 3px solid var(--color-gold-deep);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+[data-bs-theme="dark"] :focus-visible { outline-color: var(--color-primary); }
+
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 2000;
+  background: var(--color-ink); color: var(--color-bg);
+  padding: 10px 16px; border-radius: 8px; text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+/* Boutons */
+.btn { font-weight: 700; letter-spacing: .02em; border-radius: 999px; }
+.btn-gold {
+  background: var(--color-primary); color: #231c07; border: 2px solid var(--color-primary);
+}
+.btn-gold:hover, .btn-gold:focus-visible { background: #d9bc78; border-color: #d9bc78; color: #231c07; }
+.btn-outline-gold {
+  background: transparent; color: var(--color-gold-deep); border: 2px solid var(--color-gold-deep);
+}
+.btn-outline-gold:hover { background: var(--color-gold-deep); color: var(--color-bg); }
+[data-bs-theme="dark"] .btn-outline-gold:hover { color: #1a1a1a; }
+.btn-ink { background: var(--color-ink); color: var(--color-bg); border: 2px solid var(--color-ink); }
+.btn-ink:hover { background: transparent; color: var(--color-ink); }
+
+/* Révélation au scroll (IntersectionObserver ajoute .visible) */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+/* Annonces (toast) */
+.toast-live { position: fixed; left: 0; right: 0; bottom: 20px; display: flex; justify-content: center; z-index: 1900; pointer-events: none; padding: 0 16px; }
+.toast-msg {
+  background: var(--color-ink); color: var(--color-bg);
+  padding: 10px 18px; border-radius: 999px; font-size: .95rem; box-shadow: var(--shadow-soft);
+  max-width: 560px; text-align: center;
+}

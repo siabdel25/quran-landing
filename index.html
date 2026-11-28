@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="fr" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quran Book — Le Coran, comme un livre</title>
+  <meta name="description" content="Lisez le Coran comme un vrai livre : pages 3D, texte arabe Hafs, traductions FR/EN, recherche trilingue, index, favoris et marque-pages.">
+  <meta name="theme-color" content="#f5efe0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c9a961'/%3E%3Cpath d='M7 9h8v15H7zM17 9h8v15h-8z' fill='none' stroke='%23231c07' stroke-width='2'/%3E%3C/svg%3E">
+
+  <!-- Thème appliqué avant le rendu pour éviter le flash clair/sombre -->
+  <script>
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('quran_settings') || 'null');
+        var dark = s && typeof s.dark === 'boolean' ? s.dark : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/book-flip.css" rel="stylesheet">
+  <link href="assets/css/landing.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip-link" href="#book">Aller au livre</a>
+
+<div id="app" v-cloak>
+
+  <!-- 1. NAVBAR sticky -->
+  <header>
+    <nav class="navbar navbar-expand-lg sticky-top navbar-quran" aria-label="Navigation principale">
+      <div class="container">
+        <a class="navbar-brand" href="#hero" @click="closeNav"><i class="bi bi-book-half" aria-hidden="true"></i> Quran Book</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Ouvrir le menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav" ref="navCollapse">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+            <li class="nav-item" v-for="n in nav" :key="n.id">
+              <a class="nav-link" :class="{ active: active === n.id }" :href="'#' + n.id"
+                 :aria-current="active === n.id ? 'true' : null" @click="closeNav">
+                {{ n.label }}
+                <span v-if="n.id === 'favorites' && store.favorites.length + store.bookmarks.length"
+                      class="badge-count" :aria-label="(store.favorites.length + store.bookmarks.length) + ' éléments enregistrés'">
+                  {{ store.favorites.length + store.bookmarks.length }}
+                </span>
+              </a>
+            </li>
+            <li class="nav-item ms-lg-2">
+              <button type="button" class="btn-theme" @click="toggleDark"
+                      :aria-pressed="store.dark ? 'true' : 'false'"
+                      :aria-label="store.dark ? 'Passer en mode clair' : 'Passer en mode sombre'">
+                <i class="bi" :class="store.dark ? 'bi-sun-fill' : 'bi-moon-stars-fill'" aria-hidden="true"></i>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 2. HERO -->
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 hero-copy reveal">
+            <p class="eyebrow">Édition Hafs · Arabe, français, anglais</p>
+            <h1 id="hero-title">Le Coran,<br>comme un <em>livre</em></h1>
+            <p class="lead">Tournez les pages en 3D, lisez le texte arabe avec sa traduction, retrouvez un verset en quelques lettres et gardez vos passages favoris sous la main.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a href="#book" class="btn btn-gold btn-lg"><i class="bi bi-book" aria-hidden="true"></i> Lire le livre</a>
+              <a href="#search" class="btn btn-outline-gold btn-lg"><i class="bi bi-search" aria-hidden="true"></i> Rechercher</a>
+            </div>
+          </div>
+          <div class="col-lg-6 reveal">
+            <hero-book></hero-book>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FONCTIONNALITÉS -->
+    <section id="features" class="section" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Ce que fait le livre</p>
+          <h2 id="features-title">Six gestes de lecture, rien de superflu</h2>
+        </header>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+          <div class="col reveal"><article class="feature">
+            <i class="bi bi-book" aria-hidden="true"></i>
+            <h3>Lecture en livre</h3>
+            <p>Double page sur grand écran, page unique sur mobile. Le feuillet se tourne en 3D, de droite à gauche comme un mushaf.</p>
+          </article></div>
+          <div class="col reveal"><article class="feature">
+            <i class="bi bi-palette" aria-hidden="true"></i>
+            <h3>Ponctuation colorée</h3>
+            <p>Fin de verset en or, signes de pause en bleu, madda en rouge : le texte se lit avec ses repères.</p>
+          </article></div>
+          <div class="col reveal"><article class="feature">
+            <i class="bi bi-translate" aria-hidden="true"></i>
+            <h3>Trilingue FR / AR / EN</h3>
+            <p>L'arabe reste la référence. Affichez la traduction française ou anglaise sous chaque verset, ou masquez-la.</p>
+          </article></div>
+          <div class="col reveal"><article class="feature">
+            <i class="bi bi-bookmark-star" aria-hidden="true"></i>
+            <h3>Marque-page</h3>
+            <p>Marquez une page et reprenez là où vous vous étiez arrêté, même après avoir fermé l'onglet.</p>
+          </article></div>
+          <div class="col reveal"><article class="feature">
+            <i class="bi bi-star" aria-hidden="true"></i>
+            <h3>Favoris</h3>
+            <p>Une étoile sur chaque verset. Exportez vos favoris en JSON et réimportez-les sur un autre appareil.</p>
+          </article></div>
+          <div class="col reveal"><article class="feature">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <h3>Recherche intelligente</h3>
+            <p>Tapez en arabe, en français ou en anglais. Les accents et les voyelles brèves sont ignorés.</p>
+          </article></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LIVRE -->
+    <section id="book" class="section section-book" aria-labelledby="book-title">
+      <div class="container-xl">
+        <header class="section-head reveal">
+          <p class="eyebrow">Lecture</p>
+          <h2 id="book-title">Ouvrez le livre</h2>
+          <p class="section-sub">Flèche gauche pour la page suivante, flèche droite pour la précédente. Sur mobile, balayez la page de gauche à droite pour avancer.</p>
+        </header>
+        <book-view></book-view>
+      </div>
+    </section>
+
+    <!-- 5. RECHERCHE -->
+    <section id="search" class="section" aria-labelledby="search-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Recherche</p>
+          <h2 id="search-title">Retrouvez un verset</h2>
+        </header>
+        <div class="reveal"><search-bar></search-bar></div>
+      </div>
+    </section>
+
+    <!-- 6. INDEX -->
+    <section id="index" class="section section-alt" aria-labelledby="index-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Index</p>
+          <h2 id="index-title">Sourates et juz</h2>
+        </header>
+        <div class="reveal"><index-panel></index-panel></div>
+      </div>
+    </section>
+
+    <!-- 7. FAVORIS -->
+    <section id="favorites" class="section" aria-labelledby="fav-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Votre lecture</p>
+          <h2 id="fav-title">Favoris et marque-pages</h2>
+        </header>
+        <div class="reveal"><favorites-panel></favorites-panel></div>
+      </div>
+    </section>
+
+    <!-- 8. STATS -->
+    <section id="stats" class="section section-stats" aria-labelledby="stats-title">
+      <div class="container">
+        <h2 id="stats-title" class="visually-hidden">Le Coran en chiffres</h2>
+        <div class="row g-4 text-center">
+          <div class="col-6 col-lg-3"><stat-counter :target="114" label="sourates"></stat-counter></div>
+          <div class="col-6 col-lg-3"><stat-counter :target="6236" label="versets"></stat-counter></div>
+          <div class="col-6 col-lg-3"><stat-counter :target="30" label="juz"></stat-counter></div>
+          <div class="col-6 col-lg-3"><stat-counter :target="3" label="langues"></stat-counter></div>
+        </div>
+        <p class="stats-note">Le livre contient le texte intégral des 114 sourates, avec traductions française et anglaise.</p>
+      </div>
+    </section>
+
+    <!-- 9. CTA -->
+    <section id="cta" class="section-cta" aria-labelledby="cta-title">
+      <div class="container text-center reveal">
+        <h2 id="cta-title">Commencez votre lecture</h2>
+        <p>Le livre est ouvert à la première page.</p>
+        <a href="#book" class="btn btn-ink btn-lg"><i class="bi bi-book-half" aria-hidden="true"></i> Ouvrir le livre</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <p class="footer-brand"><i class="bi bi-book-half" aria-hidden="true"></i> Quran Book</p>
+          <p class="small">Édition Hafs. Texte arabe uthmani (Hafs) ; traductions : Hamidullah (français) et Sahih International (anglais), via alquran.cloud.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <p class="footer-title">Liens rapides</p>
+          <ul class="list-unstyled small mb-0">
+            <li v-for="n in nav" :key="n.id"><a :href="'#' + n.id">{{ n.label }}</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <p class="footer-title">Crédits</p>
+          <p class="small mb-0">Polices Amiri Quran et Lato · Bootstrap 5 · Vue.js 3 · Bootstrap Icons</p>
+        </div>
+      </div>
+      <p class="footer-copy">© {{ year }} Quran Book — Coran Numérique</p>
+    </div>
+  </footer>
+
+  <!-- Annonces vocales (favoris, marque-pages, erreurs) -->
+  <div class="toast-live" role="status" aria-live="polite">
+    <div class="toast-msg" v-if="store.toastMsg">{{ store.toastMsg }}</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

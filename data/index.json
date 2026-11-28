@@ -1,0 +1,1183 @@
+{
+ "metadata": {
+  "totalSurahs": 114,
+  "totalAyahs": 6236,
+  "totalJuz": 30
+ },
+ "surahs": [
+  {
+   "id": 1,
+   "name_ar": "الفاتحة",
+   "name_fr": "L'Ouverture",
+   "name_en": "The Opening",
+   "ayahs": 7,
+   "juz": 1
+  },
+  {
+   "id": 2,
+   "name_ar": "البقرة",
+   "name_fr": "La Vache",
+   "name_en": "The Cow",
+   "ayahs": 286,
+   "juz": 1
+  },
+  {
+   "id": 3,
+   "name_ar": "آل عمران",
+   "name_fr": "La Famille d'Imran",
+   "name_en": "Family of Imran",
+   "ayahs": 200,
+   "juz": 3
+  },
+  {
+   "id": 4,
+   "name_ar": "النساء",
+   "name_fr": "Les Femmes",
+   "name_en": "The Women",
+   "ayahs": 176,
+   "juz": 4
+  },
+  {
+   "id": 5,
+   "name_ar": "المائدة",
+   "name_fr": "La Table servie",
+   "name_en": "The Table Spread",
+   "ayahs": 120,
+   "juz": 6
+  },
+  {
+   "id": 6,
+   "name_ar": "الأنعام",
+   "name_fr": "Les Bestiaux",
+   "name_en": "The Cattle",
+   "ayahs": 165,
+   "juz": 7
+  },
+  {
+   "id": 7,
+   "name_ar": "الأعراف",
+   "name_fr": "Les Murailles",
+   "name_en": "The Heights",
+   "ayahs": 206,
+   "juz": 8
+  },
+  {
+   "id": 8,
+   "name_ar": "الأنفال",
+   "name_fr": "Le Butin",
+   "name_en": "The Spoils of War",
+   "ayahs": 75,
+   "juz": 9
+  },
+  {
+   "id": 9,
+   "name_ar": "التوبة",
+   "name_fr": "Le Repentir",
+   "name_en": "The Repentance",
+   "ayahs": 129,
+   "juz": 10
+  },
+  {
+   "id": 10,
+   "name_ar": "يونس",
+   "name_fr": "Jonas",
+   "name_en": "Jonah",
+   "ayahs": 109,
+   "juz": 11
+  },
+  {
+   "id": 11,
+   "name_ar": "هود",
+   "name_fr": "Hud",
+   "name_en": "Hud",
+   "ayahs": 123,
+   "juz": 11
+  },
+  {
+   "id": 12,
+   "name_ar": "يوسف",
+   "name_fr": "Joseph",
+   "name_en": "Joseph",
+   "ayahs": 111,
+   "juz": 12
+  },
+  {
+   "id": 13,
+   "name_ar": "الرعد",
+   "name_fr": "Le Tonnerre",
+   "name_en": "The Thunder",
+   "ayahs": 43,
+   "juz": 13
+  },
+  {
+   "id": 14,
+   "name_ar": "إبراهيم",
+   "name_fr": "Abraham",
+   "name_en": "Abraham",
+   "ayahs": 52,
+   "juz": 13
+  },
+  {
+   "id": 15,
+   "name_ar": "الحجر",
+   "name_fr": "Al-Hijr",
+   "name_en": "The Rocky Tract",
+   "ayahs": 99,
+   "juz": 14
+  },
+  {
+   "id": 16,
+   "name_ar": "النحل",
+   "name_fr": "Les Abeilles",
+   "name_en": "The Bee",
+   "ayahs": 128,
+   "juz": 14
+  },
+  {
+   "id": 17,
+   "name_ar": "الإسراء",
+   "name_fr": "Le Voyage nocturne",
+   "name_en": "The Night Journey",
+   "ayahs": 111,
+   "juz": 15
+  },
+  {
+   "id": 18,
+   "name_ar": "الكهف",
+   "name_fr": "La Caverne",
+   "name_en": "The Cave",
+   "ayahs": 110,
+   "juz": 15
+  },
+  {
+   "id": 19,
+   "name_ar": "مريم",
+   "name_fr": "Marie",
+   "name_en": "Mary",
+   "ayahs": 98,
+   "juz": 16
+  },
+  {
+   "id": 20,
+   "name_ar": "طه",
+   "name_fr": "Ta-Ha",
+   "name_en": "Ta-Ha",
+   "ayahs": 135,
+   "juz": 16
+  },
+  {
+   "id": 21,
+   "name_ar": "الأنبياء",
+   "name_fr": "Les Prophètes",
+   "name_en": "The Prophets",
+   "ayahs": 112,
+   "juz": 17
+  },
+  {
+   "id": 22,
+   "name_ar": "الحج",
+   "name_fr": "Le Pèlerinage",
+   "name_en": "The Pilgrimage",
+   "ayahs": 78,
+   "juz": 17
+  },
+  {
+   "id": 23,
+   "name_ar": "المؤمنون",
+   "name_fr": "Les Croyants",
+   "name_en": "The Believers",
+   "ayahs": 118,
+   "juz": 18
+  },
+  {
+   "id": 24,
+   "name_ar": "النور",
+   "name_fr": "La Lumière",
+   "name_en": "The Light",
+   "ayahs": 64,
+   "juz": 18
+  },
+  {
+   "id": 25,
+   "name_ar": "الفرقان",
+   "name_fr": "Le Discernement",
+   "name_en": "The Criterion",
+   "ayahs": 77,
+   "juz": 18
+  },
+  {
+   "id": 26,
+   "name_ar": "الشعراء",
+   "name_fr": "Les Poètes",
+   "name_en": "The Poets",
+   "ayahs": 227,
+   "juz": 19
+  },
+  {
+   "id": 27,
+   "name_ar": "النمل",
+   "name_fr": "Les Fourmis",
+   "name_en": "The Ant",
+   "ayahs": 93,
+   "juz": 19
+  },
+  {
+   "id": 28,
+   "name_ar": "القصص",
+   "name_fr": "Le Récit",
+   "name_en": "The Stories",
+   "ayahs": 88,
+   "juz": 20
+  },
+  {
+   "id": 29,
+   "name_ar": "العنكبوت",
+   "name_fr": "L'Araignée",
+   "name_en": "The Spider",
+   "ayahs": 69,
+   "juz": 20
+  },
+  {
+   "id": 30,
+   "name_ar": "الروم",
+   "name_fr": "Les Romains",
+   "name_en": "The Romans",
+   "ayahs": 60,
+   "juz": 21
+  },
+  {
+   "id": 31,
+   "name_ar": "لقمان",
+   "name_fr": "Luqman",
+   "name_en": "Luqman",
+   "ayahs": 34,
+   "juz": 21
+  },
+  {
+   "id": 32,
+   "name_ar": "السجدة",
+   "name_fr": "La Prosternation",
+   "name_en": "The Prostration",
+   "ayahs": 30,
+   "juz": 21
+  },
+  {
+   "id": 33,
+   "name_ar": "الأحزاب",
+   "name_fr": "Les Coalisés",
+   "name_en": "The Combined Forces",
+   "ayahs": 73,
+   "juz": 21
+  },
+  {
+   "id": 34,
+   "name_ar": "سبأ",
+   "name_fr": "Saba",
+   "name_en": "Sheba",
+   "ayahs": 54,
+   "juz": 22
+  },
+  {
+   "id": 35,
+   "name_ar": "فاطر",
+   "name_fr": "Le Créateur",
+   "name_en": "The Originator",
+   "ayahs": 45,
+   "juz": 22
+  },
+  {
+   "id": 36,
+   "name_ar": "يس",
+   "name_fr": "Ya-Sin",
+   "name_en": "Ya-Sin",
+   "ayahs": 83,
+   "juz": 22
+  },
+  {
+   "id": 37,
+   "name_ar": "الصافات",
+   "name_fr": "Les Rangées",
+   "name_en": "Those Who Set the Ranks",
+   "ayahs": 182,
+   "juz": 23
+  },
+  {
+   "id": 38,
+   "name_ar": "ص",
+   "name_fr": "Sad",
+   "name_en": "Sad",
+   "ayahs": 88,
+   "juz": 23
+  },
+  {
+   "id": 39,
+   "name_ar": "الزمر",
+   "name_fr": "Les Groupes",
+   "name_en": "The Troops",
+   "ayahs": 75,
+   "juz": 23
+  },
+  {
+   "id": 40,
+   "name_ar": "غافر",
+   "name_fr": "Le Pardonneur",
+   "name_en": "The Forgiver",
+   "ayahs": 85,
+   "juz": 24
+  },
+  {
+   "id": 41,
+   "name_ar": "فصلت",
+   "name_fr": "Les Versets détaillés",
+   "name_en": "Explained in Detail",
+   "ayahs": 54,
+   "juz": 24
+  },
+  {
+   "id": 42,
+   "name_ar": "الشورى",
+   "name_fr": "La Consultation",
+   "name_en": "The Consultation",
+   "ayahs": 53,
+   "juz": 25
+  },
+  {
+   "id": 43,
+   "name_ar": "الزخرف",
+   "name_fr": "L'Ornement",
+   "name_en": "The Ornaments of Gold",
+   "ayahs": 89,
+   "juz": 25
+  },
+  {
+   "id": 44,
+   "name_ar": "الدخان",
+   "name_fr": "La Fumée",
+   "name_en": "The Smoke",
+   "ayahs": 59,
+   "juz": 25
+  },
+  {
+   "id": 45,
+   "name_ar": "الجاثية",
+   "name_fr": "L'Agenouillée",
+   "name_en": "The Crouching",
+   "ayahs": 37,
+   "juz": 25
+  },
+  {
+   "id": 46,
+   "name_ar": "الأحقاف",
+   "name_fr": "Al-Ahqaf",
+   "name_en": "The Wind-Curved Sandhills",
+   "ayahs": 35,
+   "juz": 26
+  },
+  {
+   "id": 47,
+   "name_ar": "محمد",
+   "name_fr": "Muhammad",
+   "name_en": "Muhammad",
+   "ayahs": 38,
+   "juz": 26
+  },
+  {
+   "id": 48,
+   "name_ar": "الفتح",
+   "name_fr": "La Victoire éclatante",
+   "name_en": "The Victory",
+   "ayahs": 29,
+   "juz": 26
+  },
+  {
+   "id": 49,
+   "name_ar": "الحجرات",
+   "name_fr": "Les Appartements",
+   "name_en": "The Rooms",
+   "ayahs": 18,
+   "juz": 26
+  },
+  {
+   "id": 50,
+   "name_ar": "ق",
+   "name_fr": "Qaf",
+   "name_en": "Qaf",
+   "ayahs": 45,
+   "juz": 26
+  },
+  {
+   "id": 51,
+   "name_ar": "الذاريات",
+   "name_fr": "Qui éparpillent",
+   "name_en": "The Winnowing Winds",
+   "ayahs": 60,
+   "juz": 26
+  },
+  {
+   "id": 52,
+   "name_ar": "الطور",
+   "name_fr": "Le Mont",
+   "name_en": "The Mount",
+   "ayahs": 49,
+   "juz": 27
+  },
+  {
+   "id": 53,
+   "name_ar": "النجم",
+   "name_fr": "L'Étoile",
+   "name_en": "The Star",
+   "ayahs": 62,
+   "juz": 27
+  },
+  {
+   "id": 54,
+   "name_ar": "القمر",
+   "name_fr": "La Lune",
+   "name_en": "The Moon",
+   "ayahs": 55,
+   "juz": 27
+  },
+  {
+   "id": 55,
+   "name_ar": "الرحمن",
+   "name_fr": "Le Tout Miséricordieux",
+   "name_en": "The Beneficent",
+   "ayahs": 78,
+   "juz": 27
+  },
+  {
+   "id": 56,
+   "name_ar": "الواقعة",
+   "name_fr": "L'Événement",
+   "name_en": "The Inevitable",
+   "ayahs": 96,
+   "juz": 27
+  },
+  {
+   "id": 57,
+   "name_ar": "الحديد",
+   "name_fr": "Le Fer",
+   "name_en": "The Iron",
+   "ayahs": 29,
+   "juz": 27
+  },
+  {
+   "id": 58,
+   "name_ar": "المجادلة",
+   "name_fr": "La Discussion",
+   "name_en": "The Pleading Woman",
+   "ayahs": 22,
+   "juz": 28
+  },
+  {
+   "id": 59,
+   "name_ar": "الحشر",
+   "name_fr": "L'Exode",
+   "name_en": "The Exile",
+   "ayahs": 24,
+   "juz": 28
+  },
+  {
+   "id": 60,
+   "name_ar": "الممتحنة",
+   "name_fr": "L'Éprouvée",
+   "name_en": "She That Is to Be Examined",
+   "ayahs": 13,
+   "juz": 28
+  },
+  {
+   "id": 61,
+   "name_ar": "الصف",
+   "name_fr": "Le Rang",
+   "name_en": "The Ranks",
+   "ayahs": 14,
+   "juz": 28
+  },
+  {
+   "id": 62,
+   "name_ar": "الجمعة",
+   "name_fr": "Le Vendredi",
+   "name_en": "The Congregation",
+   "ayahs": 11,
+   "juz": 28
+  },
+  {
+   "id": 63,
+   "name_ar": "المنافقون",
+   "name_fr": "Les Hypocrites",
+   "name_en": "The Hypocrites",
+   "ayahs": 11,
+   "juz": 28
+  },
+  {
+   "id": 64,
+   "name_ar": "التغابن",
+   "name_fr": "La Grande Perte",
+   "name_en": "The Mutual Disillusion",
+   "ayahs": 18,
+   "juz": 28
+  },
+  {
+   "id": 65,
+   "name_ar": "الطلاق",
+   "name_fr": "Le Divorce",
+   "name_en": "The Divorce",
+   "ayahs": 12,
+   "juz": 28
+  },
+  {
+   "id": 66,
+   "name_ar": "التحريم",
+   "name_fr": "L'Interdiction",
+   "name_en": "The Prohibition",
+   "ayahs": 12,
+   "juz": 28
+  },
+  {
+   "id": 67,
+   "name_ar": "الملك",
+   "name_fr": "La Royauté",
+   "name_en": "The Sovereignty",
+   "ayahs": 30,
+   "juz": 29
+  },
+  {
+   "id": 68,
+   "name_ar": "القلم",
+   "name_fr": "La Plume",
+   "name_en": "The Pen",
+   "ayahs": 52,
+   "juz": 29
+  },
+  {
+   "id": 69,
+   "name_ar": "الحاقة",
+   "name_fr": "Celle qui montre la vérité",
+   "name_en": "The Reality",
+   "ayahs": 52,
+   "juz": 29
+  },
+  {
+   "id": 70,
+   "name_ar": "المعارج",
+   "name_fr": "Les Voies d'ascension",
+   "name_en": "The Ascending Stairways",
+   "ayahs": 44,
+   "juz": 29
+  },
+  {
+   "id": 71,
+   "name_ar": "نوح",
+   "name_fr": "Noé",
+   "name_en": "Noah",
+   "ayahs": 28,
+   "juz": 29
+  },
+  {
+   "id": 72,
+   "name_ar": "الجن",
+   "name_fr": "Les Djinns",
+   "name_en": "The Jinn",
+   "ayahs": 28,
+   "juz": 29
+  },
+  {
+   "id": 73,
+   "name_ar": "المزمل",
+   "name_fr": "L'Enveloppé",
+   "name_en": "The Enshrouded One",
+   "ayahs": 20,
+   "juz": 29
+  },
+  {
+   "id": 74,
+   "name_ar": "المدثر",
+   "name_fr": "Le Revêtu d'un manteau",
+   "name_en": "The Cloaked One",
+   "ayahs": 56,
+   "juz": 29
+  },
+  {
+   "id": 75,
+   "name_ar": "القيامة",
+   "name_fr": "La Résurrection",
+   "name_en": "The Resurrection",
+   "ayahs": 40,
+   "juz": 29
+  },
+  {
+   "id": 76,
+   "name_ar": "الإنسان",
+   "name_fr": "L'Homme",
+   "name_en": "The Human",
+   "ayahs": 31,
+   "juz": 29
+  },
+  {
+   "id": 77,
+   "name_ar": "المرسلات",
+   "name_fr": "Les Envoyées",
+   "name_en": "The Emissaries",
+   "ayahs": 50,
+   "juz": 29
+  },
+  {
+   "id": 78,
+   "name_ar": "النبأ",
+   "name_fr": "La Nouvelle",
+   "name_en": "The Tidings",
+   "ayahs": 40,
+   "juz": 30
+  },
+  {
+   "id": 79,
+   "name_ar": "النازعات",
+   "name_fr": "Les Anges qui arrachent",
+   "name_en": "The Pullers",
+   "ayahs": 46,
+   "juz": 30
+  },
+  {
+   "id": 80,
+   "name_ar": "عبس",
+   "name_fr": "Il s'est renfrogné",
+   "name_en": "He Frowned",
+   "ayahs": 42,
+   "juz": 30
+  },
+  {
+   "id": 81,
+   "name_ar": "التكوير",
+   "name_fr": "L'Obscurcissement",
+   "name_en": "The Overthrowing",
+   "ayahs": 29,
+   "juz": 30
+  },
+  {
+   "id": 82,
+   "name_ar": "الانفطار",
+   "name_fr": "La Rupture",
+   "name_en": "The Cleaving",
+   "ayahs": 19,
+   "juz": 30
+  },
+  {
+   "id": 83,
+   "name_ar": "المطففين",
+   "name_fr": "Les Fraudeurs",
+   "name_en": "The Defrauding",
+   "ayahs": 36,
+   "juz": 30
+  },
+  {
+   "id": 84,
+   "name_ar": "الانشقاق",
+   "name_fr": "La Déchirure",
+   "name_en": "The Sundering",
+   "ayahs": 25,
+   "juz": 30
+  },
+  {
+   "id": 85,
+   "name_ar": "البروج",
+   "name_fr": "Les Constellations",
+   "name_en": "The Mansions of the Stars",
+   "ayahs": 22,
+   "juz": 30
+  },
+  {
+   "id": 86,
+   "name_ar": "الطارق",
+   "name_fr": "L'Astre nocturne",
+   "name_en": "The Nightcomer",
+   "ayahs": 17,
+   "juz": 30
+  },
+  {
+   "id": 87,
+   "name_ar": "الأعلى",
+   "name_fr": "Le Très-Haut",
+   "name_en": "The Most High",
+   "ayahs": 19,
+   "juz": 30
+  },
+  {
+   "id": 88,
+   "name_ar": "الغاشية",
+   "name_fr": "L'Enveloppante",
+   "name_en": "The Overwhelming",
+   "ayahs": 26,
+   "juz": 30
+  },
+  {
+   "id": 89,
+   "name_ar": "الفجر",
+   "name_fr": "L'Aube",
+   "name_en": "The Dawn",
+   "ayahs": 30,
+   "juz": 30
+  },
+  {
+   "id": 90,
+   "name_ar": "البلد",
+   "name_fr": "La Cité",
+   "name_en": "The City",
+   "ayahs": 20,
+   "juz": 30
+  },
+  {
+   "id": 91,
+   "name_ar": "الشمس",
+   "name_fr": "Le Soleil",
+   "name_en": "The Sun",
+   "ayahs": 15,
+   "juz": 30
+  },
+  {
+   "id": 92,
+   "name_ar": "الليل",
+   "name_fr": "La Nuit",
+   "name_en": "The Night",
+   "ayahs": 21,
+   "juz": 30
+  },
+  {
+   "id": 93,
+   "name_ar": "الضحى",
+   "name_fr": "Le Jour montant",
+   "name_en": "The Morning Hours",
+   "ayahs": 11,
+   "juz": 30
+  },
+  {
+   "id": 94,
+   "name_ar": "الشرح",
+   "name_fr": "L'Ouverture de la poitrine",
+   "name_en": "The Relief",
+   "ayahs": 8,
+   "juz": 30
+  },
+  {
+   "id": 95,
+   "name_ar": "التين",
+   "name_fr": "Le Figuier",
+   "name_en": "The Fig",
+   "ayahs": 8,
+   "juz": 30
+  },
+  {
+   "id": 96,
+   "name_ar": "العلق",
+   "name_fr": "L'Adhérence",
+   "name_en": "The Clot",
+   "ayahs": 19,
+   "juz": 30
+  },
+  {
+   "id": 97,
+   "name_ar": "القدر",
+   "name_fr": "La Destinée",
+   "name_en": "The Power",
+   "ayahs": 5,
+   "juz": 30
+  },
+  {
+   "id": 98,
+   "name_ar": "البينة",
+   "name_fr": "La Preuve",
+   "name_en": "The Clear Proof",
+   "ayahs": 8,
+   "juz": 30
+  },
+  {
+   "id": 99,
+   "name_ar": "الزلزلة",
+   "name_fr": "La Secousse",
+   "name_en": "The Earthquake",
+   "ayahs": 8,
+   "juz": 30
+  },
+  {
+   "id": 100,
+   "name_ar": "العاديات",
+   "name_fr": "Les Coursiers",
+   "name_en": "The Courser",
+   "ayahs": 11,
+   "juz": 30
+  },
+  {
+   "id": 101,
+   "name_ar": "القارعة",
+   "name_fr": "Le Fracas",
+   "name_en": "The Calamity",
+   "ayahs": 11,
+   "juz": 30
+  },
+  {
+   "id": 102,
+   "name_ar": "التكاثر",
+   "name_fr": "La Course aux richesses",
+   "name_en": "The Rivalry in World Increase",
+   "ayahs": 8,
+   "juz": 30
+  },
+  {
+   "id": 103,
+   "name_ar": "العصر",
+   "name_fr": "Le Temps",
+   "name_en": "The Declining Day",
+   "ayahs": 3,
+   "juz": 30
+  },
+  {
+   "id": 104,
+   "name_ar": "الهمزة",
+   "name_fr": "Le Calomniateur",
+   "name_en": "The Traducer",
+   "ayahs": 9,
+   "juz": 30
+  },
+  {
+   "id": 105,
+   "name_ar": "الفيل",
+   "name_fr": "L'Éléphant",
+   "name_en": "The Elephant",
+   "ayahs": 5,
+   "juz": 30
+  },
+  {
+   "id": 106,
+   "name_ar": "قريش",
+   "name_fr": "Quraysh",
+   "name_en": "Quraysh",
+   "ayahs": 4,
+   "juz": 30
+  },
+  {
+   "id": 107,
+   "name_ar": "الماعون",
+   "name_fr": "L'Ustensile",
+   "name_en": "The Small Kindnesses",
+   "ayahs": 7,
+   "juz": 30
+  },
+  {
+   "id": 108,
+   "name_ar": "الكوثر",
+   "name_fr": "L'Abondance",
+   "name_en": "The Abundance",
+   "ayahs": 3,
+   "juz": 30
+  },
+  {
+   "id": 109,
+   "name_ar": "الكافرون",
+   "name_fr": "Les Infidèles",
+   "name_en": "The Disbelievers",
+   "ayahs": 6,
+   "juz": 30
+  },
+  {
+   "id": 110,
+   "name_ar": "النصر",
+   "name_fr": "Le Secours",
+   "name_en": "The Divine Support",
+   "ayahs": 3,
+   "juz": 30
+  },
+  {
+   "id": 111,
+   "name_ar": "المسد",
+   "name_fr": "Les Fibres",
+   "name_en": "The Palm Fiber",
+   "ayahs": 5,
+   "juz": 30
+  },
+  {
+   "id": 112,
+   "name_ar": "الإخلاص",
+   "name_fr": "Le Monothéisme pur",
+   "name_en": "Sincerity",
+   "ayahs": 4,
+   "juz": 30
+  },
+  {
+   "id": 113,
+   "name_ar": "الفلق",
+   "name_fr": "L'Aube naissante",
+   "name_en": "The Daybreak",
+   "ayahs": 5,
+   "juz": 30
+  },
+  {
+   "id": 114,
+   "name_ar": "الناس",
+   "name_fr": "Les Hommes",
+   "name_en": "Mankind",
+   "ayahs": 6,
+   "juz": 30
+  }
+ ],
+ "juz": [
+  {
+   "id": 1,
+   "surah": 1,
+   "ayah": 1,
+   "name_fr": "L'Ouverture",
+   "name_ar": "الفاتحة"
+  },
+  {
+   "id": 2,
+   "surah": 2,
+   "ayah": 142,
+   "name_fr": "La Vache",
+   "name_ar": "البقرة"
+  },
+  {
+   "id": 3,
+   "surah": 2,
+   "ayah": 253,
+   "name_fr": "La Vache",
+   "name_ar": "البقرة"
+  },
+  {
+   "id": 4,
+   "surah": 3,
+   "ayah": 93,
+   "name_fr": "La Famille d'Imran",
+   "name_ar": "آل عمران"
+  },
+  {
+   "id": 5,
+   "surah": 4,
+   "ayah": 24,
+   "name_fr": "Les Femmes",
+   "name_ar": "النساء"
+  },
+  {
+   "id": 6,
+   "surah": 4,
+   "ayah": 148,
+   "name_fr": "Les Femmes",
+   "name_ar": "النساء"
+  },
+  {
+   "id": 7,
+   "surah": 5,
+   "ayah": 82,
+   "name_fr": "La Table servie",
+   "name_ar": "المائدة"
+  },
+  {
+   "id": 8,
+   "surah": 6,
+   "ayah": 111,
+   "name_fr": "Les Bestiaux",
+   "name_ar": "الأنعام"
+  },
+  {
+   "id": 9,
+   "surah": 7,
+   "ayah": 88,
+   "name_fr": "Les Murailles",
+   "name_ar": "الأعراف"
+  },
+  {
+   "id": 10,
+   "surah": 8,
+   "ayah": 41,
+   "name_fr": "Le Butin",
+   "name_ar": "الأنفال"
+  },
+  {
+   "id": 11,
+   "surah": 9,
+   "ayah": 93,
+   "name_fr": "Le Repentir",
+   "name_ar": "التوبة"
+  },
+  {
+   "id": 12,
+   "surah": 11,
+   "ayah": 6,
+   "name_fr": "Hud",
+   "name_ar": "هود"
+  },
+  {
+   "id": 13,
+   "surah": 12,
+   "ayah": 53,
+   "name_fr": "Joseph",
+   "name_ar": "يوسف"
+  },
+  {
+   "id": 14,
+   "surah": 15,
+   "ayah": 1,
+   "name_fr": "Al-Hijr",
+   "name_ar": "الحجر"
+  },
+  {
+   "id": 15,
+   "surah": 17,
+   "ayah": 1,
+   "name_fr": "Le Voyage nocturne",
+   "name_ar": "الإسراء"
+  },
+  {
+   "id": 16,
+   "surah": 18,
+   "ayah": 75,
+   "name_fr": "La Caverne",
+   "name_ar": "الكهف"
+  },
+  {
+   "id": 17,
+   "surah": 21,
+   "ayah": 1,
+   "name_fr": "Les Prophètes",
+   "name_ar": "الأنبياء"
+  },
+  {
+   "id": 18,
+   "surah": 23,
+   "ayah": 1,
+   "name_fr": "Les Croyants",
+   "name_ar": "المؤمنون"
+  },
+  {
+   "id": 19,
+   "surah": 25,
+   "ayah": 21,
+   "name_fr": "Le Discernement",
+   "name_ar": "الفرقان"
+  },
+  {
+   "id": 20,
+   "surah": 27,
+   "ayah": 56,
+   "name_fr": "Les Fourmis",
+   "name_ar": "النمل"
+  },
+  {
+   "id": 21,
+   "surah": 29,
+   "ayah": 46,
+   "name_fr": "L'Araignée",
+   "name_ar": "العنكبوت"
+  },
+  {
+   "id": 22,
+   "surah": 33,
+   "ayah": 31,
+   "name_fr": "Les Coalisés",
+   "name_ar": "الأحزاب"
+  },
+  {
+   "id": 23,
+   "surah": 36,
+   "ayah": 28,
+   "name_fr": "Ya-Sin",
+   "name_ar": "يس"
+  },
+  {
+   "id": 24,
+   "surah": 39,
+   "ayah": 32,
+   "name_fr": "Les Groupes",
+   "name_ar": "الزمر"
+  },
+  {
+   "id": 25,
+   "surah": 41,
+   "ayah": 47,
+   "name_fr": "Les Versets détaillés",
+   "name_ar": "فصلت"
+  },
+  {
+   "id": 26,
+   "surah": 46,
+   "ayah": 1,
+   "name_fr": "Al-Ahqaf",
+   "name_ar": "الأحقاف"
+  },
+  {
+   "id": 27,
+   "surah": 51,
+   "ayah": 31,
+   "name_fr": "Qui éparpillent",
+   "name_ar": "الذاريات"
+  },
+  {
+   "id": 28,
+   "surah": 58,
+   "ayah": 1,
+   "name_fr": "La Discussion",
+   "name_ar": "المجادلة"
+  },
+  {
+   "id": 29,
+   "surah": 67,
+   "ayah": 1,
+   "name_fr": "La Royauté",
+   "name_ar": "الملك"
+  },
+  {
+   "id": 30,
+   "surah": 78,
+   "ayah": 1,
+   "name_fr": "La Nouvelle",
+   "name_ar": "النبأ"
+  }
+ ],
+ "keywords": [
+  {
+   "q": "Allah",
+   "lang": "fr"
+  },
+  {
+   "q": "miséricordieux",
+   "lang": "fr"
+  },
+  {
+   "q": "mercy",
+   "lang": "en"
+  },
+  {
+   "q": "chemin",
+   "lang": "fr"
+  },
+  {
+   "q": "refuge",
+   "lang": "en"
+  },
+  {
+   "q": "protection",
+   "lang": "fr"
+  },
+  {
+   "q": "hommes",
+   "lang": "fr"
+  },
+  {
+   "q": "mankind",
+   "lang": "en"
+  },
+  {
+   "q": "الله",
+   "lang": "ar"
+  },
+  {
+   "q": "رب",
+   "lang": "ar"
+  },
+  {
+   "q": "الناس",
+   "lang": "ar"
+  },
+  {
+   "q": "شر",
+   "lang": "ar"
+  }
+ ]
+}
