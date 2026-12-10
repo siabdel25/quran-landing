@@ -51,7 +51,7 @@ Les composants Vue sont regroupés dans `app.js` (un fichier, plusieurs `app.com
 - **Sens de lecture arabe.** Le livre a sa reliure à droite : la page suivante se trouve à gauche. Flèche `←` = page suivante, `→` = précédente. Sur mobile, balayer de gauche à droite avance. Le bouton « Précédent » est donc à droite.
 - **Contenu.** 114 sourates, 6236 versets : arabe uthmani (Hafs), français (Hamidullah), anglais (Sahih International), récupérés depuis l'API alquran.cloud ; `juz` et `page` viennent de la même source. La basmala qui précède chaque sourate dans la source arabe est retirée du verset 1 (sauf Al-Fatiha, où elle est le verset 1).
 - **Licences.** Vérifiez les conditions de réutilisation des traductions avant toute diffusion publique.
-- **Ponctuation colorée.** Fin de verset en or, madda en rouge, signes de pause (`ۖ ۗ ۘ ۙ ۚ ۛ ۜ`) en bleu. Les quatre sourates fournies ne contiennent pas de signe de pause ; la règle est en place pour un texte plus complet.
+- **Ponctuation colorée.** Fin de verset en or, madda en rouge, signes de pause (`ۖ ۗ ۘ ۙ ۚ ۛ ۜ`) en bleu (≈ 4 400 occurrences dans le texte intégral).
 - **Pagination.** Chaque sourate commence sur une nouvelle page ; la page est remplie selon la longueur du texte arabe et de la traduction FR.
 
 ## Persistance (`localStorage`)
@@ -68,3 +68,7 @@ L'export produit `{ version, exportedAt, favorites, bookmarks }` ; l'import vali
 ## Accessibilité
 
 Lien d'évitement, focus visible, navigation clavier, `aria-label` sur les contrôles, annonces vocales (`aria-live`) pour les actions et le numéro de page, `prefers-reduced-motion` respecté (pas de flip, pas de parallax, compteurs immédiats). Or foncé `#7a5f16` pour le texte sur fond crème afin de tenir le contraste AA.
+
+## Problèmes connus
+
+Une revue de code (décembre 2026) a relevé plusieurs bugs et lenteurs dans `assets/js/app.js` : animation à la reprise de lecture, recherche avec apostrophe typographique, import des marque-pages, thème sombre figé, recherche lente sur les mots fréquents. Le détail et l'ordre de correction sont dans [TODO.md](TODO.md).
