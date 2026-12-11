@@ -71,4 +71,4 @@ Lien d'évitement, focus visible, navigation clavier, `aria-label` sur les contr
 
 ## Problèmes connus
 
-Une revue de code (décembre 2026) a relevé plusieurs bugs et lenteurs dans `assets/js/app.js` : animation à la reprise de lecture, recherche avec apostrophe typographique, import des marque-pages, thème sombre figé, recherche lente sur les mots fréquents. Le détail et l'ordre de correction sont dans [TODO.md](TODO.md).
+Les bugs connus et les corrections prévues sont suivis dans [TODO.md](TODO.md).
