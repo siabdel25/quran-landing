@@ -4,11 +4,11 @@ Issu de la revue de code du 10/12/2026 (commit `6b57a30`). Sauf mention contrair
 
 ## Priorité 1 — bugs visibles par le lecteur
 
-- [ ] **Reprise de lecture animée** — `load()` (l. 210) et watcher de `BookView`. À l'ouverture, le livre feuillette de la page 1 jusqu'à la dernière page lue au lieu de l'ouvrir directement. `load()` fixe `store.page` et `store.ready` dans le même tick, et le watcher de `BookView` lance `start(t)` avec `cur = 0`. Corriger en positionnant `cur` sans animation au premier affichage.
-- [ ] **Apostrophe typographique dans la recherche** — `normChar` (l. 58). `normChar` renvoie tel quel tout caractère ≥ U+0600, y compris `’` (U+2019), donc la conversion de l'apostrophe ne s'exécute jamais. Sur iOS, « l’homme » ne trouve rien. Traiter la ponctuation avant le test de la plage arabe.
-- [ ] **Animation de page bloquée** — `BookView`, élément `.leaf` du gabarit / `onPage()` (l. 580). Deux pages tournées vite dans le même sens : le `.leaf` reste monté avec la même classe, l'animation CSS ne repart pas, et la page reste figée `FLIP_MS + 200` ms. Ajouter une `key` basée sur `flip.from`/`flip.to`.
-- [ ] **Thème sombre figé** — `watchEffect` qui enregistre `SETTINGS_KEY` (l. 352). Il enregistre `dark` dès la première visite, et le site cesse ensuite de suivre le thème du système. N'enregistrer `dark` qu'après un choix explicite de l'utilisateur.
-- [ ] **Recherche mixte arabe / latin** — `run()` de la recherche, test `this.lang === 'ar'` (l. 738). Un seul caractère arabe bascule la recherche en arabe seul (« الله mercy » ne donne rien), et les résultats arabes affichent toujours le français, même si le lecteur a choisi l'anglais. Respecter `store.translation`.
+- [x] **Reprise de lecture animée** — `load()` (l. 210) et watcher de `BookView`. À l'ouverture, le livre feuillette de la page 1 jusqu'à la dernière page lue au lieu de l'ouvrir directement. `load()` fixe `store.page` et `store.ready` dans le même tick, et le watcher de `BookView` lance `start(t)` avec `cur = 0`. Corriger en positionnant `cur` sans animation au premier affichage.
+- [x] **Apostrophe typographique dans la recherche** — `normChar` (l. 58). `normChar` renvoie tel quel tout caractère ≥ U+0600, y compris `’` (U+2019), donc la conversion de l'apostrophe ne s'exécute jamais. Sur iOS, « l’homme » ne trouve rien. Traiter la ponctuation avant le test de la plage arabe.
+- [x] **Animation de page bloquée** — `BookView`, élément `.leaf` du gabarit / `onPage()` (l. 580). Deux pages tournées vite dans le même sens : le `.leaf` reste monté avec la même classe, l'animation CSS ne repart pas, et la page reste figée `FLIP_MS + 200` ms. Ajouter une `key` basée sur `flip.from`/`flip.to`.
+- [x] **Thème sombre figé** — `watchEffect` qui enregistre `SETTINGS_KEY` (l. 352). Il enregistre `dark` dès la première visite, et le site cesse ensuite de suivre le thème du système. N'enregistrer `dark` qu'après un choix explicite de l'utilisateur.
+- [x] **Recherche mixte arabe / latin** — `run()` de la recherche, test `this.lang === 'ar'` (l. 738). Un seul caractère arabe bascule la recherche en arabe seul (« الله mercy » ne donne rien), et les résultats arabes affichent toujours le français, même si le lecteur a choisi l'anglais. Respecter `store.translation`.
 
 ## Priorité 2 — marque-pages (à traiter ensemble, dans cet ordre)
 

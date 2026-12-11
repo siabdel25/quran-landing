@@ -55,13 +55,13 @@
   function normChar(ch) {
     var c = ch.charCodeAt(0);
     if ((c >= 0x064B && c <= 0x065F) || c === 0x0670 || c === 0x0640 || (c >= 0x06D6 && c <= 0x06ED)) return '';
-    if (c >= 0x0600) {
+    if (ch === '’' || ch === '‘') return "'";
+    if ((c >= 0x0600 && c <= 0x06FF) || (c >= 0x0750 && c <= 0x08FF) || (c >= 0xFB50 && c <= 0xFEFF)) {
       if (ch === 'أ' || ch === 'إ' || ch === 'آ' || ch === 'ٱ') return 'ا';
       if (ch === 'ى') return 'ي';
       if (ch === 'ة') return 'ه';
       return ch;
     }
-    if (ch === '’' || ch === '‘') return "'";
     if (ch === 'œ' || ch === 'Œ') return 'oe';
     return ch.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   }
@@ -142,6 +142,7 @@
     fontSize: clamp(parseInt(saved.fontSize, 10) || 26, 18, 36),
     translation: ['fr', 'en', 'off'].indexOf(saved.translation) >= 0 ? saved.translation : 'fr',
     dark: typeof saved.dark === 'boolean' ? saved.dark : prefersDark(),
+    darkChosen: typeof saved.dark === 'boolean', // vrai seulement après un choix explicite
     favorites: [],      // [{ surahId, ayahId, page, timestamp }]
     bookmarks: [],
     toastMsg: ''
@@ -349,8 +350,16 @@
   watch(function () { return store.favorites; }, function (v) { storage.set(FAV_KEY, v); }, { deep: true });
   watch(function () { return store.bookmarks; }, function (v) { storage.set(BM_KEY, v); }, { deep: true });
   watch(function () { return store.page; }, function (v) { storage.set(LAST_KEY, v); });
+  /* Tant que l'utilisateur n'a pas choisi, suivre les changements du thème système */
+  (function () {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onChange = function (e) { if (!store.darkChosen) store.dark = e.matches; };
+    if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
+  })();
   Vue_.watchEffect(function () {
-    storage.set(SETTINGS_KEY, { fontSize: store.fontSize, translation: store.translation, dark: store.dark });
+    var settings = { fontSize: store.fontSize, translation: store.translation };
+    if (store.darkChosen) settings.dark = store.dark; // sinon on suit le thème du système
+    storage.set(SETTINGS_KEY, settings);
     document.documentElement.setAttribute('data-bs-theme', store.dark ? 'dark' : 'light');
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', store.dark ? '#1a1a1a' : '#f5efe0');
@@ -373,7 +382,7 @@
       };
     },
     methods: {
-      toggleDark: function () { store.dark = !store.dark; },
+      toggleDark: function () { store.darkChosen = true; store.dark = !store.dark; },
       closeNav: function () {
         var el = this.$refs.navCollapse;
         if (el && el.classList.contains('show') && window.bootstrap) {
@@ -527,7 +536,9 @@
         mq: null,
         double: window.matchMedia('(min-width: 992px)').matches,
         cur: 0,          // unité affichée : double page (spread) ou page
-        flip: null,      // { from, to, dir } pendant l'animation
+        shown: false,    // vrai une fois la première page affichée (sans animation)
+        flip: null,      // { from, to, dir, id } pendant l'animation
+        flipSeq: 0,
         timer: null,
         inView: false,
         io: null,
@@ -558,6 +569,7 @@
           if (f && f.dir === 'fwd') { right = pg(f.to); leaf = { dir: 'fwd', front: pg(f.from) }; }
           else if (f) { right = pg(f.from); leaf = { dir: 'bwd', front: pg(f.to) }; }
         }
+        if (leaf) leaf.id = f.id; // clé unique : remonte le feuillet pour relancer l'animation CSS
         return { left: left, right: right, leaf: leaf };
       },
       indicator: function () {
@@ -570,12 +582,20 @@
     },
     watch: {
       'store.page': function (p) { this.onPage(p); },
-      'store.ready': function (v) { if (v) this.cur = this.unitOf(store.page); }
+      'store.ready': function (v) { if (v) this.showDirect(); }
     },
     methods: {
       unitOf: function (p) { return this.double ? Math.floor(p / 2) : p; },
+      /* Affiche directement la page courante, sans feuillet (premier affichage) */
+      showDirect: function () {
+        clearTimeout(this.timer);
+        this.flip = null;
+        this.cur = this.unitOf(store.page);
+        this.shown = true;
+      },
       onPage: function (p) {
         if (!store.ready) return;
+        if (!this.shown) { this.showDirect(); return; } // reprise de lecture : pas de feuilletage
         var t = this.unitOf(p);
         if (this.flip) this.finish();
         if (t === this.cur) return;
@@ -585,7 +605,7 @@
       start: function (to) {
         var self = this;
         if (REDUCED) { this.cur = to; return; }
-        this.flip = { from: this.cur, to: to, dir: to > this.cur ? 'fwd' : 'bwd' };
+        this.flip = { from: this.cur, to: to, dir: to > this.cur ? 'fwd' : 'bwd', id: ++this.flipSeq };
         clearTimeout(this.timer);
         this.timer = setTimeout(function () { self.finish(); }, FLIP_MS + 200);
       },
@@ -625,7 +645,7 @@
     },
     mounted: function () {
       var self = this;
-      this.cur = this.unitOf(store.page);
+      if (store.ready) this.showDirect();
       this._key = function (e) { self.onKey(e); };
       window.addEventListener('keydown', this._key);
       this.mq = window.matchMedia('(min-width: 992px)');
@@ -679,7 +699,7 @@
                 <book-page :page="view.right" :total="total" :font-size="store.fontSize" :translation="store.translation" :target="store.target"></book-page>\
               </div>\
               <div class="spine" v-if="double"></div>\
-              <div class="leaf" v-if="view.leaf" :class="view.leaf.dir" @animationend.self="finish" aria-hidden="true">\
+              <div class="leaf" v-if="view.leaf" :key="view.leaf.id" :class="view.leaf.dir" @animationend.self="finish" aria-hidden="true">\
                 <div class="leaf-face leaf-front">\
                   <book-page :page="view.leaf.front" :total="total" :font-size="store.fontSize" :translation="store.translation" :target="null"></book-page>\
                 </div>\
@@ -714,9 +734,13 @@
         var n = this.results.length;
         return n === 0 ? 'Aucun résultat' : n + ' résultat' + (n > 1 ? 's' : '') + (this.truncated ? ' (60 premiers affichés)' : '');
       },
-      langLabel: function () { return this.lang === 'ar' ? 'Arabe détecté' : (this.lang === 'latin' ? 'Français / anglais détecté' : ''); }
+      langLabel: function () {
+        return { ar: 'Arabe détecté', latin: 'Français / anglais détecté', mixed: 'Arabe + français / anglais détectés' }[this.lang] || '';
+      }
     },
     watch: {
+      /* La traduction affichée pour une recherche en arabe suit le réglage du lecteur */
+      'store.translation': function () { if (this.term) this.run(); },
       /* Debounce 300 ms : on n'interroge l'index qu'une fois la frappe terminée */
       query: function () {
         var self = this;
@@ -730,24 +754,28 @@
         var terms = normalize(q).split(/\s+/).filter(Boolean);
         if (terms.join('').length < 2) { this.term = ''; this.results = []; this.lang = ''; this.truncated = false; return; }
         this.term = q;
-        this.lang = isArabic(q) ? 'ar' : 'latin';
+        /* Chaque terme est cherché dans sa langue : arabe dans le texte arabe,
+           latin dans la traduction française ou anglaise. */
+        var arTerms = terms.filter(isArabic), latTerms = terms.filter(function (t) { return !isArabic(t); });
+        this.lang = arTerms.length ? (latTerms.length ? 'mixed' : 'ar') : 'latin';
+        var tl = store.translation; // traduction affichée pour une recherche en arabe seul
         var out = [];
-        var all = function (field) { return terms.every(function (t) { return field.indexOf(t) !== -1; }); };
+        var all = function (field, list) { return list.every(function (t) { return field.indexOf(t) !== -1; }); };
         for (var i = 0; i < store.searchIndex.length; i++) {
-          var e = store.searchIndex[i], tr = [], hit = false;
-          if (this.lang === 'ar') {
-            hit = all(e.ar_n);
-            if (hit) tr.push({ lang: 'FR', html: escapeHtml(e.fr) });
-          } else {
-            if (all(e.fr_n)) { hit = true; tr.push({ lang: 'FR', html: highlight(e.fr, terms) }); }
-            if (all(e.en_n)) { hit = true; tr.push({ lang: 'EN', html: highlight(e.en, terms) }); }
+          var e = store.searchIndex[i], tr = [];
+          if (arTerms.length && !all(e.ar_n, arTerms)) continue;
+          if (latTerms.length) {
+            if (all(e.fr_n, latTerms)) tr.push({ lang: 'FR', html: highlight(e.fr, latTerms) });
+            if (all(e.en_n, latTerms)) tr.push({ lang: 'EN', html: highlight(e.en, latTerms) });
+            if (!tr.length) continue;
+          } else if (tl === 'fr' || tl === 'en') {
+            tr.push({ lang: tl.toUpperCase(), html: escapeHtml(e[tl]) });
           }
-          if (!hit) continue;
           var n = actions.surahName(e.s);
           out.push({
             key: e.s + ':' + e.a, s: e.s, a: e.a,
             ref: n.name_fr + ' · ' + e.s + ':' + e.a,
-            ar: this.lang === 'ar' ? highlight(e.ar, terms) : escapeHtml(e.ar),
+            ar: arTerms.length ? highlight(e.ar, arTerms) : escapeHtml(e.ar),
             tr: tr
           });
         }
