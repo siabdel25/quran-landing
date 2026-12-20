@@ -59,7 +59,7 @@ Les composants Vue sont regroupés dans `app.js` (un fichier, plusieurs `app.com
 | Clé | Contenu |
 | --- | --- |
 | `quran_favorites` | `[{ surahId, ayahId, page, timestamp }]` |
-| `quran_bookmarks` | même structure, `page` = numéro de page du livre (à partir de 1) |
+| `quran_bookmarks` | même structure, `page` = numéro de page du livre (à partir de 1), recalculé depuis le verset au chargement ; un seul marque-page par page |
 | `quran_settings` | `{ fontSize, translation, dark? }` ; `dark` n'est présent qu'après un clic sur le bouton de thème, sinon le site suit le thème du système |
 | `quran_last` | dernière page lue (reprise à l'ouverture) |
 

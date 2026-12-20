@@ -12,13 +12,13 @@ Corrigés dans `fd32d93`. La recherche a été vérifiée sur `data/quran.json` 
 - [x] **Thème sombre figé** — `watchEffect` de `SETTINGS_KEY`. `dark` n'est enregistré qu'après un clic sur le bouton de thème (`store.darkChosen`) ; avant, le site suit le thème du système, même s'il change pendant la visite.
 - [x] **Recherche mixte arabe / latin** — `run()` de `search-bar`. Chaque terme est cherché dans sa langue (arabe dans le texte arabe, latin dans FR ou EN). Une recherche en arabe seul affiche la traduction choisie par le lecteur (aucune si « Sans »).
 
-## Priorité 2 — marque-pages (à traiter ensemble, dans cet ordre)
+## Priorité 2 — marque-pages
 
-1. [ ] **Pages invalides** — `clean()` dans `importData` (l. 313) et `restore()` (l. 343).
-   - À l'import, toute entrée sans `page` valide reçoit 0, et n'importe quel entier ≥ 0 est accepté (`{page: 99999}` passe). Ces pages ne correspondent à aucune page du livre : on ne peut ni voir ni retirer ces marque-pages dans le livre.
-   - `restore()` ne vérifie pas du tout `page` pour les marque-pages relus depuis localStorage.
-   - Le `page` stocké commence à 1 (`toggleBookmark` enregistre `pageIdx + 1`). Accepter seulement `1 ≤ page ≤ store.pages.length` (ou recalculer la page à partir de la sourate et du verset), aux deux endroits. Les marque-pages étant restaurés avant le chargement des données, la vérification de `restore()` doit attendre `load()`.
-2. [ ] **Doublons à l'import** — test `store.bookmarks.some(...)` dans `importData` (l. 328). Le test compare sourate + verset + page, alors qu'il n'y a qu'un marque-page par page. Dédoublonner sur `page` seule, **après** la validation ci-dessus : sinon toutes les entrées invalides fusionnent en un seul « Page 0 », et une entrée invalide peut bloquer une entrée valide.
+Corrigés par `normalizeBookmarks()`, appelée à la fin de `load()` et après un import. Vérifié dans Chrome sur `data/quran.json` (localStorage : 6 entrées → 3 ; import de 6 entrées → 1 ajoutée).
+
+- [x] **Pages invalides** — `page` n'est plus lue depuis l'entrée : elle est recalculée à partir de la sourate et du verset (pagination déterministe), donc toujours `1 ≤ page ≤ store.pages.length` et cohérente avec le panneau, qui ouvre le verset. Les entrées dont le verset n'existe pas sont retirées. Les marque-pages relus depuis localStorage passent par la même fonction une fois les données chargées.
+- [x] **Doublons à l'import** — dédoublonnage sur `page` seule, après le recalcul. L'entrée déjà présente est gardée plutôt que l'entrée importée.
+- Limite connue : un import fait **avant** la fin du chargement des données ajoute les entrées brutes. `load()` les nettoie ensuite, mais le nombre affiché dans le toast peut être trop élevé.
 
 ## Priorité 3 — performances
 

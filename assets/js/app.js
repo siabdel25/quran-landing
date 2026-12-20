@@ -198,6 +198,24 @@
     });
   }
 
+  /* Marque-pages : la page est recalculée à partir du verset (pagination
+     déterministe), ce qui garantit 1 ≤ page ≤ store.pages.length et la
+     cohérence avec le panneau, qui ouvre le verset. Les entrées dont le verset
+     n'existe pas sont retirées, puis on garde une seule entrée par page (la
+     première, donc l'existante plutôt que l'importée). Nécessite les données
+     chargées : appelée à la fin de load() et après un import. */
+  function normalizeBookmarks() {
+    var seen = new Set(), kept = [];
+    store.bookmarks.forEach(function (b) {
+      var idx = ayahPage.get(b.surahId + ':' + b.ayahId);
+      if (idx === undefined || seen.has(idx)) return;
+      seen.add(idx);
+      if (b.page !== idx + 1) b.page = idx + 1;
+      kept.push(b);
+    });
+    if (kept.length !== store.bookmarks.length) store.bookmarks.splice.apply(store.bookmarks, [0, store.bookmarks.length].concat(kept));
+  }
+
   var actions = {
     load: function () {
       store.error = ''; store.ready = false;
@@ -210,6 +228,7 @@
         store.searchIndex = markRaw(buildSearchIndex(quran));
         var last = parseInt(storage.get(LAST_KEY, 0), 10) || 0;
         store.page = clamp(last, 0, Math.max(0, store.pages.length - 1));
+        normalizeBookmarks();
         store.ready = true;
       }).catch(function (e) {
         store.error = 'Les données du livre n\'ont pas pu être chargées (' + e.message + '). ' +
@@ -323,12 +342,16 @@
             var e = clean(raw);
             if (e && !actions.isFavorite(e.surahId, e.ayahId)) { store.favorites.push(e); added++; }
           });
+          /* Marque-pages : page recalculée depuis le verset et dédoublonnage par
+             page dans normalizeBookmarks(). Si les données ne sont pas encore
+             chargées, load() fera ce travail ; le compte est alors provisoire. */
+          var before = store.bookmarks.length;
           (Array.isArray(data.bookmarks) ? data.bookmarks : []).slice(0, 2000).forEach(function (raw) {
             var e = clean(raw);
-            if (e && !store.bookmarks.some(function (b) { return b.surahId === e.surahId && b.ayahId === e.ayahId && b.page === e.page; })) {
-              store.bookmarks.push(e); added++;
-            }
+            if (e) store.bookmarks.push(e);
           });
+          if (store.ready) normalizeBookmarks();
+          added += store.bookmarks.length - before;
           actions.toast(added ? added + ' élément(s) importé(s)' : 'Aucun nouvel élément à importer');
         } catch (err) {
           actions.toast('Import impossible : ce fichier n\'est pas un export valide.');
