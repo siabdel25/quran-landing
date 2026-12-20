@@ -65,15 +65,32 @@
     if (ch === 'œ' || ch === 'Œ') return 'oe';
     return ch.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   }
+  /* normChar ne dépend que du caractère : on mémorise son résultat. Le texte
+     n'emploie que quelques centaines de caractères distincts, ce qui évite
+     l'appel coûteux à String.prototype.normalize pour chaque lettre latine.
+     Le résultat reste identique caractère par caractère, donc l'index, la
+     requête et normMap (surlignage) restent cohérents. */
+  var normCache = new Array(65536); // indexé par unité de code UTF-16, comme text[i]
+  function normCode(text, i) {
+    var c = text.charCodeAt(i), r = normCache[c];
+    if (r === undefined) { r = normChar(text[i]); normCache[c] = r; }
+    return r;
+  }
+  function normCharC(ch) { return normCode(ch, 0); }
   function normMap(text) {
     var norm = '', map = [];
     for (var i = 0; i < text.length; i++) {
-      var n = normChar(text[i]);
+      var n = normCode(text, i);
       for (var k = 0; k < n.length; k++) { norm += n[k]; map.push(i); }
     }
     return { norm: norm, map: map };
   }
-  function normalize(text) { return normMap(String(text)).norm; }
+  function normalize(text) {
+    text = String(text);
+    var norm = '';
+    for (var i = 0; i < text.length; i++) norm += normCode(text, i);
+    return norm;
+  }
 
   /* --- Surlignage <mark> : repère les termes dans le texte normalisé, remonte
          aux indices d'origine, fusionne les intervalles, échappe le HTML. --- */
@@ -84,7 +101,7 @@
       var i = 0;
       while ((i = nm.norm.indexOf(t, i)) !== -1) {
         var start = nm.map[i], end = nm.map[i + t.length - 1] + 1;
-        while (end < text.length && normChar(text[end]) === '') end++; // garde les diacritiques finaux
+        while (end < text.length && normCharC(text[end]) === '') end++; // garde les diacritiques finaux
         ranges.push([start, end]);
         i += t.length;
       }
@@ -748,13 +765,13 @@
 
   /* --- SearchBar : recherche live, détection de langue, debounce 300 ms --- */
   app.component('search-bar', {
-    data: function () { return { store: store, query: '', term: '', results: [], timer: null, lang: '', truncated: false }; },
+    data: function () { return { store: store, query: '', term: '', results: [], timer: null, lang: '', truncated: false, total: 0 }; },
     computed: {
       keywords: function () { return store.index ? store.index.keywords : []; },
       hasQuery: function () { return this.term.length > 0; },
       status: function () {
         if (!this.hasQuery) return 'Saisissez au moins 2 lettres.';
-        var n = this.results.length;
+        var n = this.total;
         return n === 0 ? 'Aucun résultat' : n + ' résultat' + (n > 1 ? 's' : '') + (this.truncated ? ' (60 premiers affichés)' : '');
       },
       langLabel: function () {
@@ -775,35 +792,44 @@
       run: function () {
         var q = this.query.trim();
         var terms = normalize(q).split(/\s+/).filter(Boolean);
-        if (terms.join('').length < 2) { this.term = ''; this.results = []; this.lang = ''; this.truncated = false; return; }
+        if (terms.join('').length < 2) { this.term = ''; this.results = []; this.lang = ''; this.truncated = false; this.total = 0; return; }
         this.term = q;
         /* Chaque terme est cherché dans sa langue : arabe dans le texte arabe,
            latin dans la traduction française ou anglaise. */
         var arTerms = terms.filter(isArabic), latTerms = terms.filter(function (t) { return !isArabic(t); });
         this.lang = arTerms.length ? (latTerms.length ? 'mixed' : 'ar') : 'latin';
         var tl = store.translation; // traduction affichée pour une recherche en arabe seul
-        var out = [];
         var all = function (field, list) { return list.every(function (t) { return field.indexOf(t) !== -1; }); };
+        /* 1) Filtrer sur l'index normalisé (peu coûteux) et compter. */
+        var hits = [];
         for (var i = 0; i < store.searchIndex.length; i++) {
-          var e = store.searchIndex[i], tr = [];
+          var e = store.searchIndex[i], fr = false, en = false;
           if (arTerms.length && !all(e.ar_n, arTerms)) continue;
           if (latTerms.length) {
-            if (all(e.fr_n, latTerms)) tr.push({ lang: 'FR', html: highlight(e.fr, latTerms) });
-            if (all(e.en_n, latTerms)) tr.push({ lang: 'EN', html: highlight(e.en, latTerms) });
-            if (!tr.length) continue;
+            fr = all(e.fr_n, latTerms); en = all(e.en_n, latTerms);
+            if (!fr && !en) continue;
+          }
+          hits.push({ e: e, fr: fr, en: en });
+        }
+        /* 2) Construire le HTML (surlignage) des 60 premiers seulement. */
+        this.total = hits.length;
+        this.truncated = hits.length > 60;
+        this.results = hits.slice(0, 60).map(function (h) {
+          var e = h.e, tr = [];
+          if (latTerms.length) {
+            if (h.fr) tr.push({ lang: 'FR', html: highlight(e.fr, latTerms) });
+            if (h.en) tr.push({ lang: 'EN', html: highlight(e.en, latTerms) });
           } else if (tl === 'fr' || tl === 'en') {
             tr.push({ lang: tl.toUpperCase(), html: escapeHtml(e[tl]) });
           }
           var n = actions.surahName(e.s);
-          out.push({
+          return {
             key: e.s + ':' + e.a, s: e.s, a: e.a,
             ref: n.name_fr + ' · ' + e.s + ':' + e.a,
             ar: arTerms.length ? highlight(e.ar, arTerms) : escapeHtml(e.ar),
             tr: tr
-          });
-        }
-        this.truncated = out.length > 60;
-        this.results = out.slice(0, 60);
+          };
+        });
       },
       pick: function (k) { this.query = k.q; },
       open: function (r) { actions.goToAyah(r.s, r.a, true); },

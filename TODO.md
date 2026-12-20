@@ -22,8 +22,10 @@ Corrigés par `normalizeBookmarks()`, appelée à la fin de `load()` et après u
 
 ## Priorité 3 — performances
 
-- [ ] **Surlignage inutile** — `run()` de `search-bar` (l. 768–782). `run()` surligne tous les résultats puis n'en garde que 60. « Allah » provoque un gel à chaque frappe. Filtrer d'abord, puis surligner seulement les 60 affichés.
-- [ ] **Index de recherche lent au chargement** — `buildSearchIndex` (l. 180). Il passe `normalize` (donc `normChar`) sur 6 236 versets × 3 langues, caractère par caractère. Accélérer `normalize` lui-même (par exemple : remplacements par regex sur la chaîne entière, en reprenant **exactement** les règles de `normChar` : signes diacritiques arabes, variantes d'alif → ا, ى → ي, ة → ه, `’`/`‘` → `'`, `œ` → `oe`, accents latins, minuscules). L'index et la requête doivent passer par la même fonction, sinon des recherches comme « oeuvre », « l’homme » ou un mot arabe avec une autre forme d'alif ne trouvent plus rien. Garder `normMap` pour le surlignage et vérifier qu'il reste cohérent avec `normalize`.
+Vérifié sur `data/quran.json` : `normalize` et `highlight` donnent un résultat identique, octet pour octet, à l'ancienne version sur les 18 708 textes (6 236 versets × 3 langues). Dans Chrome, les comptes de la recherche n'ont pas changé (« l’homme » : 78, « الله mercy » : 46) et la console ne montre aucune erreur.
+
+- [x] **Surlignage inutile** — `run()` de `search-bar`. La fonction filtre et compte d'abord sur l'index normalisé, puis surligne seulement les 60 résultats affichés (pour « Allah » : 60 versets surlignés au lieu de 2 077). Le message d'état affiche maintenant le vrai total (« 2077 résultats (60 premiers affichés) ») au lieu de « 60 résultats ».
+- [x] **Index de recherche lent au chargement** — `normalize` / `normMap`. Le résultat de `normChar` est mémorisé par code de caractère (`normCache`, `normCode`). Construction de l'index : environ 300 ms → environ 80 ms sous Node. Je n'ai pas retenu la piste regex sur la chaîne entière : `String.prototype.normalize('NFD')` appliqué à toute la chaîne décompose aussi certaines lettres arabes (`ۀ`, `ۂ`, `ۓ`) et ne se comporte pas comme le traitement caractère par caractère. La mémorisation garde exactement les règles de `normChar`, donc l'index, la requête et `normMap` restent cohérents.
 
 ## Nettoyage
 
