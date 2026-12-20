@@ -40,7 +40,7 @@ Les composants Vue sont regroupés dans `app.js` (un fichier, plusieurs `app.com
 | `#hero` | Titre, deux CTA, mini-livre CSS 3D qui tourne une page toutes les 3 s, parallax léger |
 | `#features` | 6 cartes (`row-cols-1 row-cols-md-2 row-cols-lg-3`) |
 | `#book` | `BookView` : double page ≥ lg, page unique en dessous, flip 3D, boutons, clavier, swipe, taille du texte 18–36 px, traduction FR/EN/sans, étoile par verset, marque-page |
-| `#search` | Recherche live, langue détectée, debounce 300 ms, `<mark>`, état vide |
+| `#search` | Recherche live, debounce 300 ms, `<mark>`, état vide. Chaque mot est cherché dans sa langue : arabe dans le texte arabe, latin dans le français ou l'anglais (« الله mercy » fonctionne). En arabe seul, la traduction affichée suit le réglage du livre |
 | `#index` | Onglets Sourates (114, filtrables) et Juz (1–30) |
 | `#favorites` | Compteurs, listes live, export / import JSON |
 | `#stats` | Compteurs animés avec `requestAnimationFrame` |
@@ -60,7 +60,7 @@ Les composants Vue sont regroupés dans `app.js` (un fichier, plusieurs `app.com
 | --- | --- |
 | `quran_favorites` | `[{ surahId, ayahId, page, timestamp }]` |
 | `quran_bookmarks` | même structure, `page` = numéro de page du livre (à partir de 1) |
-| `quran_settings` | `{ fontSize, translation, dark }` |
+| `quran_settings` | `{ fontSize, translation, dark? }` ; `dark` n'est présent qu'après un clic sur le bouton de thème, sinon le site suit le thème du système |
 | `quran_last` | dernière page lue (reprise à l'ouverture) |
 
 L'export produit `{ version, exportedAt, favorites, bookmarks }` ; l'import valide chaque entrée et fusionne sans doublon.
